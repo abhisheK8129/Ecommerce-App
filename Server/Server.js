@@ -20,7 +20,7 @@ mongoose
   .connect(
   process.env.MONGODB_URL
   )
-  .then(() => console.log("Connected to the database"))
+  .then(() => console.log("Connected to database"))
   .catch((error) => console.log(error));
 const app = express();
 const port = process.env.PORT || 7900;
