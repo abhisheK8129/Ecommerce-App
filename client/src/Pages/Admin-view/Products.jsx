@@ -39,14 +39,7 @@ function AdminProducts() {
   const [imageLoadingState, setImageLoadingState] = useState(false);
   const dispatch = useDispatch();
   const { adminProductlist } = useSelector((state) => state.adminProducts);
-  const requiredFields = [
-    "title",
-    "description",
-    "category",
-    "brand",
-    "price",
-    "totalStock",
-  ];
+
 
   function onSubmit(event) {
     event.preventDefault();
@@ -91,7 +84,7 @@ function AdminProducts() {
   console.log(imageUploadedUrl, "imageUploadedUrl");
 
   const isTheFormValid = () => {
-    return requiredFields
+    return Object.keys(formData)
       .map((key) => formData[key] !== "")
       .every((item) => item);
   };
@@ -104,7 +97,6 @@ function AdminProducts() {
     });
   }
 
-  
   return (
     <Fragment>
       <div className="w-full flex justify-center mb-4">
