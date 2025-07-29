@@ -4,7 +4,7 @@ import Register from "./Pages/pageAuth/Register";
 import Login from "./Pages/pageAuth/Login";
 import Adminlayout from "./components/Admin-view-component/Adminlayout";
 import AdminDashboard from "./Pages/Admin-view/Dashboard";
-import AdminProducts from "./Pages/Admin-view/products";
+import AdminProducts from "./Pages/Admin-view/Products";
 import AdminOrderPage from "./Pages/Admin-view/Orders";
 import Features from "./Pages/Admin-view/Features";
 import ShoppingPageLayout from "./components/Shopping-view-component/ShoppingLayout";
