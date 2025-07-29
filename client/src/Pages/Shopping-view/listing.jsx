@@ -17,7 +17,7 @@ import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import ShoppingProductTile from "../../components/Shopping-view-component/Product-tile"
 import { useSearchParams } from "react-router-dom";
-import ProductDetailsDialog from "@/components/Shopping-view-component/product-details";
+import ProductDetailsDialog from "@/components/Shopping-view-component/Product-Details";
 import {
   toAddTheItemsIntoCart,
   toDeleteTheCart,
