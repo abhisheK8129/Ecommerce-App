@@ -16,11 +16,10 @@ const featureRouter = require("././routes/common/Feature-route");
 
 require("dotenv").config();
 
-mongoose.connect(process.env.MONGO_URL)
-  .then(() => console.log("Connected to database"))
-  .catch((error) => console.log(error));
+mongoose.connect(process.env.MONGO_URL).then(() => console.log("Connected to database")).catch((error) => console.log(error));
+
 const app = express();
-const port = process.env.PORT || 7900;
+const PORT = process.env.PORT || 7900;
 
 app.use(
   cors({
@@ -50,4 +49,4 @@ app.use("/api/shopping/search", searchRouter);
 app.use("/api/shopping/review", reviewRouter);
 app.use("/api/common/feature", featureRouter);
 
-app.listen(port, () => console.log(`Server is running on the port no ${port}`));
+app.listen(PORT, () => console.log(`Server is running on the port no ${PORT}`));
