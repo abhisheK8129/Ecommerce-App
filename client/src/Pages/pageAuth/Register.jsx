@@ -46,8 +46,7 @@ const Register = () => {
             className="font-medium text-blue-500 hover:underline ml-2 "
             to="/auth/login"
           >
-            {" "}
-            Login{" "}
+            Login
           </Link>
         </p>
       </div>
