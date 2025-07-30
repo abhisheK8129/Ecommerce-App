@@ -1,4 +1,3 @@
-require("dotenv").config();
 const express = require("express");
 const mongoose = require("mongoose");
 const cookieParser = require("cookie-parser");
@@ -15,6 +14,7 @@ const reviewRouter = require("././routes/shop/Review-route");
 const featureRouter = require("././routes/common/Feature-route");
 
 
+require("dotenv").config();
 
 mongoose.connect(process.env.MONGODB_URL)
   .then(() => console.log("Connected to database"))
