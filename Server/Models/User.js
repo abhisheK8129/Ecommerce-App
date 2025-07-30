@@ -23,5 +23,5 @@ const UserSchema = new mongoose.Schema({
 
 })
 
-mongoose.model('User',UserSchema)
-module.exports = mongoose.model('User') 
+const User = mongoose.model("User",UserSchema) 
+module.exports = User
