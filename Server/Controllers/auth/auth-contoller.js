@@ -11,7 +11,7 @@ const registeredUser = async (req, res) => {
     if (checkUser) {
       return res.json({
         success: false,
-        message: "User exists with the same email. Please try again.",
+        message: "User exists with the same. Please try again.",
       });
     }
     const hashPassword = await bcrypt.hash(password, 12);
