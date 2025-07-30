@@ -7,6 +7,7 @@ const registeredUser = async (req, res) => {
   const { username, email, password } = req.body;
   try {
     const checkUser = await User.findOne({ email });
+
     if (checkUser) {
       return res.json({
         success: false,
@@ -105,7 +106,7 @@ const authMiddleWare = async(req,res,next) =>{
     })
   }
   try{
-    const decoded = jwt.verify(token, 'CLIENT_SECRET_KEY')
+    const decoded = jwt.verify(token, "CLIENT_SECRET_KEY")
     req.user = decoded
     next()
   }

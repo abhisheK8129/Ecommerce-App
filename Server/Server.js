@@ -16,10 +16,7 @@ const featureRouter = require("././routes/common/Feature-route");
 
 
 
-mongoose
-  .connect(
-  process.env.MONGODB_URL
-  )
+mongoose.connect(process.env.MONGODB_URL)
   .then(() => console.log("Connected to database"))
   .catch((error) => console.log(error));
 const app = express();

@@ -22,7 +22,8 @@ export const registerUser = createAsyncThunk(
   }
 );
 
-export const loginUser = createAsyncThunk("/auth/login", async (formData) => {
+export const loginUser = createAsyncThunk("/auth/login", 
+  async (formData) => {
   try {
     const response = await axios.post(
       `${import.meta.env.VITE_API_URL}/api/auth/login`,
@@ -45,7 +46,6 @@ export const checkAuth = createAsyncThunk("/auth/checkauth", async () => {
       headers: {
         "Cache-Control":
           "no-store, no-cache, must-revalidate, proxy-revalidate",
-        Expires: "0",
       },
     }
   );
