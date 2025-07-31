@@ -89,7 +89,7 @@ const loginUser = async (req, res) => {
 // logoutUser
 
 const logoutUser = async(req,res) =>{
-  res.clearCookie('token').json({
+  res.clearCookie("token").json({
     success:true,
     message: 'Logged out successfully'
   })
