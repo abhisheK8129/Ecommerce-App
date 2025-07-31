@@ -19,7 +19,7 @@ require("dotenv").config();
 mongoose.connect(process.env.MONGO_URL).then(() => console.log("Connected to database")).catch((error) => console.log(error));
 
 const app = express();
-const PORT = process.env.PORT || 10000;
+const PORT = process.env.PORT || 79000;
 
 app.use(
   cors({
