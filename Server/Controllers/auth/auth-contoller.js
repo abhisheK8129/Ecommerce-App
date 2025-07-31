@@ -69,6 +69,7 @@ const loginUser = async (req, res) => {
     );
 
     // res.cookie("token", token, { httpOnly: true, secure: true, sameSite: 'None',})// use sameSite when you want cookies to render
+    
     res.cookie("token", token, { httpOnly: true, secure: true}).json({
       success: true,
       message: "Logged In successfully",
