@@ -30,7 +30,7 @@ import {
   DropdownMenuTrigger,
 } from "../ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "../ui/avatar";
-import { logoutUser } from "@/Store/auth-slice";
+import { logoutUser, resetTokenAndCredentials } from "@/Store/auth-slice";
 import { toast } from "sonner";
 import { useEffect, useState } from "react";
 import CartWrapper from "./Cart-Wrapper";
@@ -86,11 +86,14 @@ const RightSideOfTheHeader = () => {
   const [openCartSheet, setOpenCartSheet] = useState(false);
 
   function toHandleShoppingLogout() {
-    dispatch(logoutUser()).then((data) => {
-      if (data?.payload?.success) {
-        toast("Logout Successfully");
-      }
-    });
+    // dispatch(logoutUser()).then((data) => {
+    //   if (data?.payload?.success) {
+    //     toast("Logout Successfully");
+    //   }
+    // });
+    dispatch(resetTokenAndCredentials())
+    sessionStorage.clear()
+    navigate("/auth/login")
   }
 
   useEffect(() => {

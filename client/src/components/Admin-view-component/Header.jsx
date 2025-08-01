@@ -1,17 +1,22 @@
 import { AlignJustify, LogOut } from "lucide-react";
 import { Button } from "../ui/button";
 import { useDispatch } from "react-redux";
-import { logoutUser } from "@/Store/auth-slice";
+import { logoutUser, resetTokenAndCredentials } from "@/Store/auth-slice";
 import { toast } from "sonner";
+import { useNavigate } from "react-router-dom";
 
 const AdminHeader = ({ setOpen }) => {
   const dispatch = useDispatch();
+  const navigate = useNavigate()
   function handlelogout() {
-    dispatch(logoutUser()).then((data) => {
-      if (data?.payload?.success) {
-        toast("Logout successfully");
-      }
-    });
+    // dispatch(logoutUser()).then((data) => {
+    //   if (data?.payload?.success) {
+    //     toast("Logout successfully");
+    //   }
+    // });
+    dispatch(resetTokenAndCredentials())
+        sessionStorage.clear()
+        navigate("/auth/login")
   }
 
   return (

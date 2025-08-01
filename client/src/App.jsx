@@ -31,7 +31,8 @@ function App() {
 
   // use the useEffect to dispatch the checkAuth
   useEffect(() => {
-    dispatch(checkAuth());
+    const token = JSON.parse(sessionStorage.getItem('token'))
+    dispatch(checkAuth(token));
   }, [dispatch]);
 
   // if it still loading do this

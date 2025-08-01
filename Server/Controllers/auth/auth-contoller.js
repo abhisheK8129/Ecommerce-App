@@ -69,10 +69,21 @@ const loginUser = async (req, res) => {
     );
 
     // res.cookie("token", token, { httpOnly: true, secure: true, sameSite: 'None',})// use sameSite when you want cookies to render
-    
-    res.cookie("token", token, { httpOnly: true, secure: true}).json({
+    //  When you want your cookies to store in the browser cookies
+    // res.cookie("token", token, { httpOnly: true, secure: true}).json({
+    //   success: true,
+    //   message: "Logged In successfully",
+    //   user: {
+    //     email: checkUser.email,
+    //     role: checkUser.role,
+    //     id: checkUser._id,
+    //     username: checkUser.username
+    //   },
+    // });
+    res.status(200).json({
       success: true,
       message: "Logged In successfully",
+      token,
       user: {
         email: checkUser.email,
         role: checkUser.role,
@@ -80,6 +91,8 @@ const loginUser = async (req, res) => {
         username: checkUser.username
       },
     });
+
+
   } catch (e) {
     res.status(500).json({
       success: "false",
@@ -98,8 +111,33 @@ const logoutUser = async(req,res) =>{
 }
 
 // auth middleware
+// const authMiddleWare = async(req,res,next) =>{
+//   const token = req.cookies.token // (req.cookies.tokenName)
+//   // now if token is false
+//   if(!token){
+//     return res.status(401).json({
+//       success:false,
+//       message: 'User is not authenticated'
+//     })
+//   }
+//   try{
+//     const decoded = jwt.verify(token, "CLIENT_SECRET_KEY")
+//     req.user = decoded
+//     next()
+//   }
+//   catch(error){
+//     res.status(401).json({
+//        success:false,
+//       message: 'User is not authenticated'
+//     })
+//   }
+
+// }
+
+
 const authMiddleWare = async(req,res,next) =>{
-  const token = req.cookies.token // (req.cookies.tokenName)
+  const authHeaders = req.headers['authorization']
+  const token  = authHeaders && authHeaders.split(' ')[1]
   // now if token is false
   if(!token){
     return res.status(401).json({
@@ -120,5 +158,7 @@ const authMiddleWare = async(req,res,next) =>{
   }
 
 }
+
+
 
 module.exports = { registeredUser, loginUser, logoutUser,authMiddleWare};
