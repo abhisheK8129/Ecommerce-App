@@ -26,8 +26,8 @@ const createOrder = (req, res) => {
         payment_method: "paypal",
       },
       redirect_urls: {
-        return_url: `${process.env.CLIENT_BASE_URL}/shopping/paypal-return`,
-        cancel_url: `${process.env.CLIENT_BASE_URL}/shopping/paypal-cancel`,
+        return_url: `${process.env.CLIENT_URL}/shopping/paypal-return`,
+        cancel_url: `${process.env.CLIENT_URL}/shopping/paypal-cancel`,
       },
       transactions: [
         {
